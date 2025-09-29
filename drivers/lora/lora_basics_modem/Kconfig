@@ -32,6 +32,22 @@ config LORA_BASICS_MODEM_RSSI_REPORT_TYPE_SIGNAL
 	  decrease below the noise floor as the signal approaches the sensitivity
 	  limits of the receiver.
 
+config LORA_BASICS_MODEM_PROVIDED_STORAGE_IMPL
+	bool "Use a flash-based LoRa Basics Modem storage implementation"
+	depends on FLASH
+	select FLASH_MAP
+	select FLASH_PAGE_LAYOUT
+	help
+	  This storage implementation uses the standard storage-partition to store
+	  the LBM context and logs.
+
+config LORA_BASICS_MODEM_USER_STORAGE_IMPL
+	bool "Use an application-provided LoRa Basics Modem storage implementation"
+	help
+	  Enable if user storage implementation is required.
+	  This disables the default storage implementation in the HAL
+	  that uses the settings subsystem.
+
 endchoice
 
 endif

@@ -194,7 +194,7 @@ int lbm_lora_send(const struct device *dev, uint8_t *msg, uint32_t msg_len)
 
 	/* Trigger the asynchronous send */
 	ret = lbm_lora_send_async(dev, msg, msg_len, &done);
-	LOG_DBG("lbm lora send async rc: %d", rc);
+	LOG_DBG("lbm lora send async rc: %d", ret);
 	if (ret < 0) {
 		return ret;
 	}

@@ -1,11 +1,11 @@
-# LoRaWAN configuration options
+#LoRaWAN configuration options
 
-# Copyright (c) 2024 Semtech Corporation
-# SPDX-License-Identifier: Apache-2.0
+#Copyright(c) 2024 Semtech Corporation
+#SPDX - License - Identifier : Apache - 2.0
 
 menuconfig LBM_LORAWAN
 	bool "LoRa Basics Modem LoRaWAN stack support [EXPERIMENTAL]"
-	depends on LORA_MODULE_BACKEND_LBM_LORAWAN
+	depends on LORA_MODULE_BACKEND_LORA_BASICS_MODEM
 	select EXPERIMENTAL
 	depends on !LORAWAN
 	help
@@ -14,6 +14,10 @@ menuconfig LBM_LORAWAN
 	  Also make sure some source of randomness is used.
 
 if LBM_LORAWAN
+
+module = LORAWAN_LBM
+module-str = lorawan_lbm
+source "subsys/logging/Kconfig.template.log_config"
 
 choice
 	prompt "LoRaWAN storage implementation"
@@ -56,9 +60,9 @@ config LBM_LORAWAN_GEOLOCATION_LOG_VERBOSE
 	bool "Additional very verbose logging for the Geolocation and Wifi middlewares"
 	default n
 
-#-----------------------------------------------------------------------------
-# Internal LBM features management
-#-----------------------------------------------------------------------------
+#-- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -
+#Internal LBM features management
+#-- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -
 
 choice
 	prompt "LoRaWAN Regional Parameters version"
@@ -138,9 +142,9 @@ config LBM_LORAWAN_CRYPTOGRAPHY_LR11XX_WITH_CREDENTIALS
 
 endchoice
 
-#-----------------------------------------------------------------------------
-# LoRaWAN Stack related options
-#-----------------------------------------------------------------------------
+#-- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -
+#LoRaWAN Stack related options
+#-- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -
 
 config LBM_LORAWAN_CLASS_B
 	bool "LoRaWAN Class B support"
@@ -165,9 +169,9 @@ config LBM_LORAWAN_CSMA_BY_DEFAULT
 	default n
 	depends on LBM_LORAWAN_CSMA
 
-#-----------------------------------------------------------------------------
-# LoRaWAN Package related options
-#-----------------------------------------------------------------------------
+#-- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -
+#LoRaWAN Package related options
+#-- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -
 
 config LBM_LORAWAN_ALC_SYNC
 	bool "ALCSync service"
@@ -198,7 +202,7 @@ config LBM_LORAWAN_FUOTA
 	select LBM_LORAWAN_MULTICAST
 	select LBM_LORAWAN_ALC_SYNC
 
-# FIXME: maybe use 0 as not-configured value?
+#FIXME : maybe use 0 as not -configured value ?
 config LBM_LORAWAN_FUOTA_MAX_NB_OF_FRAGMENTS_CONFIG
 	bool "Allow configuration of the maximum number of fragments for LBM FUOTA"
 	default n
@@ -249,9 +253,9 @@ config LBM_LORAWAN_FUOTA_MPA
 	depends on LBM_LORAWAN_FUOTA
 	default n
 
-#-----------------------------------------------------------------------------
-# LoRaCloud related options
-#-----------------------------------------------------------------------------
+#-- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -
+#LoRaCloud related options
+#-- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -
 
 config LBM_LORAWAN_ALMANAC
 	bool "Cloud Almanac Update service (only applicable for lr1110 and lr1120 targets)"
@@ -279,11 +283,11 @@ config LBM_LORAWAN_STORE_AND_FORWARD
 	bool "Store And Forward service"
 	default n
 
-#-----------------------------------------------------------------------------
-# Relay and beacon options
-#-----------------------------------------------------------------------------
+#-- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -
+#Relay and beacon options
+#-- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -
 
-# TODO:
+#TODO:
 config LBM_LORAWAN_BEACON_TX
 	bool "Beacon transmission support"
 	default n
@@ -304,9 +308,9 @@ config LBM_LORAWAN_RELAY_TX
 config LBM_LORAWAN_RELAY
 	bool
 
-#-----------------------------------------------------------------------------
-# Miscellaneous options
-#-----------------------------------------------------------------------------
+#-- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -
+#Miscellaneous options
+#-- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -
 
 config LBM_LORAWAN_NUMBER_OF_STACKS
 	int # "Number of LoRa Basics Modem stacks (only 1 is supported for now)"

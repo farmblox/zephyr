@@ -14,11 +14,11 @@
 
 LOG_MODULE_DECLARE(lorawan_hal, CONFIG_LORA_LOG_LEVEL);
 
-#ifdef CONFIG_LORA_BASICS_MODEM_USER_STORAGE_IMPL
+#ifdef CONFIG_LBM_LORAWAN_USER_STORAGE_IMPL
 static struct lorawan_user_storage_cb *user_storage_cb;
 #endif
 
-#ifdef CONFIG_LORA_BASICS_MODEM_PROVIDED_STORAGE_IMPL
+#ifdef CONFIG_LBM_LORAWAN_PROVIDED_STORAGE_IMPL
 
 /* NOTE: That whole storage implementation uses direct flash access on the storage_partition
  * from Zephyr instead of leaving it for NVS.
@@ -215,9 +215,9 @@ bool smtc_modem_hal_crashlog_get_status(void)
 	return crashlog_status == 1;
 }
 
-#endif /* CONFIG_LORA_BASICS_MODEM_PROVIDED_STORAGE_IMPL */
+#endif /* CONFIG_LBM_LORAWAN_PROVIDED_STORAGE_IMPL */
 
-#ifdef CONFIG_LORA_BASICS_MODEM_USER_STORAGE_IMPL
+#ifdef CONFIG_LBM_LORAWAN_USER_STORAGE_IMPL
 
 /* As said in the comment at the beginning of the file, this implementation is neither
  * finished nor working. This is because the store-and-forward implementation expects

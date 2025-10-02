@@ -1,4 +1,3 @@
-
 if(CONFIG_LORA_MODULE_BACKEND_LORA_BASICS_MODEM)
   zephyr_library()
   zephyr_library_sources(

@@ -2,7 +2,6 @@
 # SPDX-License-Identifier: Apache-2.0
 
 if(CONFIG_USE_LORA_BASICS_MODEM_DRIVERS)
-
   set(LORA_BASICS_MODEM_DIR ${ZEPHYR_CURRENT_MODULE_DIR})
   set(LBM_LIB_DIR ${LORA_BASICS_MODEM_DIR}/lbm_lib)
   set(LBM_SMTC_MODEM_CORE_DIR ${LBM_LIB_DIR}/smtc_modem_core)
@@ -16,14 +15,22 @@ if(CONFIG_USE_LORA_BASICS_MODEM_DRIVERS)
     zephyr_library_named(lora_basics_modem)
   endif()
 
+
+  # Include Header Files   
   zephyr_library_include_directories(${LBM_SMTC_MODEM_CORE_DIR}/smtc_ral/src)
   zephyr_library_include_directories(${LBM_SMTC_MODEM_CORE_DIR}/smtc_ralf/src)
-  zephyr_library_include_directories(${LBM_SMTC_MODEM_HAL_DIR})
   zephyr_library_include_directories(${LBM_SMTC_MODEM_API_DIR})
+  zephyr_library_include_directories(${LBM_SMTC_MODEM_HAL_DIR})
 
-  if(CONFIG_LORA_SX126X OR CONFIG_LORA_STM32WL_SUBGHZ_RADIO)
+if(CONFIG_LORA_SX126X OR CONFIG_LORA_STM32WL_SUBGHZ_RADIO)
     include(sx126x.cmake)
-  elseif(CONFIG_LORA_SX127X)
+elseif(CONFIG_LORA_SX127X)
     include(sx127x.cmake)
-  endif()
+endif()
+endif()
+
+# Not sure this is the right thing to check against
+if(CONFIG_LBM_LORAWAN)
+  include(modem_core.cmake)
+  include(regions.cmake)
 endif()

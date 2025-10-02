@@ -20,8 +20,8 @@ zephyr_library_sources_ifdef(CONFIG_LORA_RYLRXXX ../rylrxxx.c)
 zephyr_library_sources_ifdef(CONFIG_LORA_STM32WL_SUBGHZ_RADIO sx126x_stm32wl.c)
 
 
-zephyr_include_directories(./smtc_modem_hal)
-zephyr_library_sources(./smtc_modem_hal/smtc_modem_hal.c)
-zephyr_library_sources(./smtc_modem_hal/smtc_modem_hal_dbg_trace.c)
-zephyr_library_sources(./smtc_modem_hal/smtc_modem_hal_storage.c)
+zephyr_include_directories(smtc_modem_hal)
+zephyr_library_sources(smtc_modem_hal/smtc_modem_hal.c)
+zephyr_library_sources(smtc_modem_hal/smtc_modem_hal_dbg_trace.c)
+zephyr_library_sources(smtc_modem_hal/smtc_modem_hal_storage.c)
 

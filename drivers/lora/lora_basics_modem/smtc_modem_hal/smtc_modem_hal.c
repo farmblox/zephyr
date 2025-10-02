@@ -18,12 +18,13 @@
 #include <zephyr/logging/log.h>
 #include <zephyr/logging/log_ctrl.h>
 #include <zephyr/lora_lbm/lora_basics_modem_transceiver.h>
+#include <zephyr/sys/reboot.h>
 
 #include <smtc_modem_hal.h>
 #include <zephyr/lorawan_lbm/lorawan_hal_init.h>
 #include <smtc_modem_utilities.h>
 
-LOG_MODULE_REGISTER(lorawan_hal, CONFIG_LORA_LOG_LEVEL);
+LOG_MODULE_REGISTER(lorawan_hal, CONFIG_LBM_LORAWAN_LOG_LEVEL);
 
 /* ------------ Local context ------------ */
 
@@ -34,7 +35,7 @@ static const struct device *prv_transceiver_dev;
 static lorawan_battery_level_cb_t battery_level_cb;
 static lorawan_battery_voltage_cb_t battery_voltage_cb;
 static lorawan_temperature_cb_t temperature_cb;
-#ifdef CONFIG_LORA_BASICS_MODEM_FUOTA
+#ifdef CONFIG_LBM_LORAWAN_FUOTA
 static struct lorawan_fuota_cb *fuota_cb;
 #endif
 
@@ -227,9 +228,9 @@ uint32_t smtc_modem_hal_get_random_nb_in_range(const uint32_t val_1, const uint3
 /**
  * @brief Called when the transceiver event pin interrupt is triggered.
  *
- * If CONFIG_LORA_BASICS_MODEM_DRIVERS_EVENT_TRIGGER_GLOBAL_THREAD=y,
+ * If CONFIG_LBM_LORAWAN_DRIVERS_EVENT_TRIGGER_GLOBAL_THREAD=y,
  * this is called in the system workq.
- * If CONFIGLORA_BASICS_MODEM_DRIVERS_EVENT_TRIGGER_OWN_THREAD=y,
+ * If CONFI_GLORA_BASICS_MODEM_DRIVERS_EVENT_TRIGGER_OWN_THREAD=y,
  * this is called in the transceiver event thread.
  *
  * @param[in] dev The transceiver device.
@@ -354,7 +355,7 @@ int8_t smtc_modem_hal_get_board_delay_ms(void)
 
 /* ------------ FUOTA ------------ */
 
-#if defined(CONFIG_LORA_BASICS_MODEM_FUOTA)
+#if defined(CONFIG_LBM_LORAWAN_FUOTA)
 
 void lorawan_register_fuota_callbacks(struct lorawan_fuota_cb *cb)
 {

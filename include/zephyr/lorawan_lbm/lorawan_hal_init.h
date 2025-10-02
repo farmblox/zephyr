@@ -39,7 +39,7 @@ typedef uint16_t (*lorawan_battery_voltage_cb_t)(void);
  */
 typedef int8_t (*lorawan_temperature_cb_t)(void);
 
-#ifdef CONFIG_LORA_BASICS_MODEM_FUOTA
+#ifdef CONFIG_LBM_LORAWAN_FUOTA
 
 struct lorawan_fuota_cb {
 	/**
@@ -89,9 +89,9 @@ struct lorawan_fuota_cb {
 	uint8_t (*get_fw_delete_status)(uint32_t fw_version);
 };
 
-#endif /* CONFIG_LORA_BASICS_MODEM_FUOTA */
+#endif /* CONFIG_LBM_LORAWAN_FUOTA */
 
-#ifdef CONFIG_LORA_BASICS_MODEM_USER_STORAGE_IMPL
+#ifdef CONFIG_LBM_LORAWAN_USER_STORAGE_IMPL
 
 struct lorawan_user_storage_cb {
 
@@ -124,7 +124,7 @@ struct lorawan_user_storage_cb {
 				const uint32_t size);
 };
 
-#endif /* CONFIG_LORA_BASICS_MODEM_USER_STORAGE_IMPL */
+#endif /* CONFIG_LBM_LORAWAN_USER_STORAGE_IMPL */
 
 /**
  * @brief Initialization of the hal implementation.
@@ -168,7 +168,7 @@ void lorawan_register_battery_voltage_callback(lorawan_battery_voltage_cb_t cb);
  */
 void lorawan_register_temperature_callback(lorawan_temperature_cb_t cb);
 
-#ifdef CONFIG_LORA_BASICS_MODEM_FUOTA
+#ifdef CONFIG_LBM_LORAWAN_FUOTA
 /**
  * @brief Register callbacks for the LoRaWAN Firmware Upgrade OTA feature.
  *
@@ -181,9 +181,9 @@ void lorawan_register_temperature_callback(lorawan_temperature_cb_t cb);
  */
 void lorawan_register_fuota_callbacks(struct lorawan_fuota_cb *cb);
 
-#endif /* CONFIG_LORA_BASICS_MODEM_FUOTA */
+#endif /* CONFIG_LBM_LORAWAN_FUOTA */
 
-#ifdef CONFIG_LORA_BASICS_MODEM_USER_STORAGE_IMPL
+#ifdef CONFIG_LBM_LORAWAN_USER_STORAGE_IMPL
 /**
  * @brief Register the user storage implementation callbacks for the LoRaWAN stack..
  *
@@ -194,7 +194,7 @@ void lorawan_register_fuota_callbacks(struct lorawan_fuota_cb *cb);
  */
 void lorawan_register_user_storage_callbacks(struct lorawan_user_storage_cb *cb);
 
-#endif /* CONFIG_LORA_BASICS_MODEM_USER_STORAGE_IMPL */
+#endif /* CONFIG_LBM_LORAWAN_USER_STORAGE_IMPL */
 
 /**
  * @brief Interruptible sleep that will exit when radio events happen.

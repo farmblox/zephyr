@@ -12,13 +12,12 @@
 #include <smtc_modem_utilities.h>
 #include <smtc_modem_api.h>
 
-LOG_MODULE_DECLARE(lorawan, CONFIG_LORA_BASICS_MODEM_LOG_LEVEL);
+LOG_MODULE_DECLARE(lorawan, CONFIG_LORAWAN_LBM_LOG_LEVEL);
 
-static const struct device *transceiver = DEVICE_DT_GET(DT_CHOSEN(zephyr_lorawan_transceiver));
+static const struct device *transceiver = DEVICE_DT_GET(DT_ALIAS(lora0));
 
 static struct k_thread lbm_main_thread_data;
-static K_THREAD_STACK_DEFINE(lbm_main_thread_stack,
-			     CONFIG_LORA_BASICS_MODEM_MAIN_THREAD_STACK_SIZE);
+static K_THREAD_STACK_DEFINE(lbm_main_thread_stack, CONFIG_LBM_LORAWAN_MAIN_THREAD_STACK_SIZE);
 
 static void lora_basics_modem_main_thread(void *p1, void *p2, void *p3)
 {
@@ -40,9 +39,8 @@ static void lora_basics_modem_main_thread(void *p1, void *p2, void *p3)
 			continue;
 		}
 
-#if CONFIG_LORA_BASICS_MODEM_MAIN_THREAD_MAX_SLEEP_MS
-		sleep_time_ms =
-			MIN(sleep_time_ms, CONFIG_LORA_BASICS_MODEM_MAIN_THREAD_MAX_SLEEP_MS);
+#if CONFIG_LBM_LORAWAN_MAIN_THREAD_MAX_SLEEP_MS
+		sleep_time_ms = MIN(sleep_time_ms, CONFIG_LBM_LORAWAN_MAIN_THREAD_MAX_SLEEP_MS);
 #endif
 		LOG_INF("Sleeping for %dms", sleep_time_ms);
 		smtc_modem_hal_interruptible_msleep(K_MSEC(sleep_time_ms));
@@ -53,6 +51,6 @@ void lora_basics_modem_start_work_thread(void (*event_callback)(void))
 {
 	k_thread_create(&lbm_main_thread_data, lbm_main_thread_stack,
 			K_THREAD_STACK_SIZEOF(lbm_main_thread_stack), lora_basics_modem_main_thread,
-			event_callback, NULL, NULL, CONFIG_LORA_BASICS_MODEM_MAIN_THREAD_PRIORITY,
-			0, K_NO_WAIT);
+			event_callback, NULL, NULL, CONFIG_LBM_LORAWAN_MAIN_THREAD_PRIORITY, 0,
+			K_NO_WAIT);
 }

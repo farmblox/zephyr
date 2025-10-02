@@ -20,6 +20,7 @@
 #include <stm32wlxx_ll_rcc.h>
 
 #include "lbm_common.h"
+#include <zephyr/lora_lbm/lora_basics_modem_transceiver.h>
 
 #define DT_DRV_COMPAT st_stm32wl_subghz_radio
 
@@ -329,6 +330,12 @@ void ral_sx126x_bsp_get_tx_cfg(const void *context,
 	// }
 }
 
+uint32_t lora_transceiver_get_tcxo_startup_delay_ms(const struct device *dev)
+{
+	const struct lbm_sx126x_config *config = dev->config;
+	return config->dio3_tcxo_startup_delay_ms;
+}
+
 void ral_sx126x_bsp_get_xosc_cfg(const void *context, ral_xosc_cfg_t *xosc_cfg,
 				 sx126x_tcxo_ctrl_voltages_t *supply_voltage,
 				 uint32_t *startup_time_in_tick)
@@ -435,6 +442,27 @@ void lbm_driver_antenna_configure(const struct device *dev, enum lbm_modem_mode 
 
 // static void sx126x_dio1_callback(const struct device *dev, struct gpio_callback *cb, uint32_t
 // pins)
+
+void lora_transceiver_board_enable_interrupt(const struct device *dev)
+{
+	ARG_UNUSED(dev);
+	irq_enable(DT_INST_IRQN(0));
+}
+
+void lora_transceiver_board_disable_interrupt(const struct device *dev)
+{
+	ARG_UNUSED(dev);
+	irq_disable(DT_INST_IRQN(0));
+}
+
+void lora_transceiver_board_attach_interrupt(const struct device *dev, event_cb_t cb)
+{
+	// Not implemented for wl
+	ARG_UNUSED(dev);
+	ARG_UNUSED(cb);
+	LOG_DBG("");
+}
+
 static void radio_isr(const struct device *dev)
 {
 	// TODO: Something else here?
